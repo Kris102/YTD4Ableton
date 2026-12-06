@@ -2,6 +2,8 @@
 
 A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and drops it straight onto your Ableton Live arrangement, at the playhead. Paste a link, hit a button, get a clip.
 
+**[⬇ Download (ZIP)](https://github.com/Kris102/YTD4Ableton/archive/refs/heads/main.zip)  ·  [How to install](#how-to-install)  ·  [How to use](#use)  ·  [Something broke?](#troubleshooting)**
+
 ![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero.png)
 
 - Paste a link into the box and click **Download**. The button shows Cancel while it works, then Success.
@@ -13,7 +15,7 @@ The device passes audio through untouched; it just needs a spot on an **audio tr
 
 ![The device up close](docs/device.png)
 
-## Requirements
+## Requirements (the installer handles the tools for you on Mac)
 
 - Ableton Live **12.2 or newer** with **Max for Live** (Suite, or Standard + the add-on). Placing clips on the timeline uses a Live 12 API.
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org/) installed:
@@ -21,17 +23,29 @@ The device passes audio through untouched; it just needs a spot on an **audio tr
   - Windows: `winget install yt-dlp ffmpeg` (Windows support is **untested**, please report issues)
 - Without ffmpeg it still downloads, as m4a, but slices and WAV conversion need ffmpeg.
 
-## Install
+## How to install
 
-**macOS, easy way:** download this repo (green **Code** button, then **Download ZIP**), unzip it, and double-click **`install.command`**. The first time, macOS may block it: right-click the file, choose **Open**, then **Open** again. It copies the device into your Ableton User Library, downloads yt-dlp next to it, and installs ffmpeg with [Homebrew](https://brew.sh) if you have it (ffmpeg is optional: without it downloads are m4a and the start/end slice is unavailable).
+You need Ableton Live 12.2 or newer with Max for Live (Suite, or Standard with the Max for Live add-on). No coding needed.
 
-**By hand (macOS or Windows):**
-1. Copy everything inside `device/` into a folder in your Live User Library, for example:
-   - macOS: `~/Music/Ableton/User Library/Presets/Audio Effects/Max Audio Effect/`
+### Mac (about 2 minutes)
+
+1. **[Download the ZIP](https://github.com/Kris102/YTD4Ableton/archive/refs/heads/main.zip)** and double-click it in your Downloads folder to unzip it. You'll get a folder called `YTD4Ableton-main`.
+2. Open **Terminal** (press Cmd + Space, type `Terminal`, press Enter).
+3. Type the word `bash` and then **one space**. Don't press Enter yet.
+4. Open the unzipped folder and **drag the file `install.command` into the Terminal window**. Its location fills in by itself.
+5. Press **Enter** and wait until it says "Done". It may take a few minutes the first time.
+6. **Restart Ableton.** In the browser on the left, open **Audio Effects, then Max Audio Effect**, and drag **YTD4Ableton** onto an **audio track**.
+
+That's it. The installer puts the files in the right place and gets the download tool (yt-dlp) for you.
+
+### Windows or manual install
+
+1. Download the ZIP and unzip it.
+2. Install [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org/) (for example with `winget install yt-dlp ffmpeg`). Windows support is **untested**, please report issues.
+3. Copy everything inside the `device` folder into your Live User Library:
+   - Mac: `~/Music/Ableton/User Library/Presets/Audio Effects/Max Audio Effect/`
    - Windows: `Documents\Ableton\User Library\Presets\Audio Effects\Max Audio Effect\`
-2. In Live's browser open **Audio Effects, Max Audio Effect**, and drop **YTD4Ableton** on an audio track.
-
-All the files must stay in the same folder as `YTD4Ableton.amxd`.
+4. Restart Ableton and drag **YTD4Ableton** onto an audio track. All the files must stay together in the same folder.
 
 ## Use
 
