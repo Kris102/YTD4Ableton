@@ -97,8 +97,12 @@ function runDownload(ytdlp, url) {
   });
 }
 
-Max.addHandler('download', (...parts) => {
-  const m = parts.join(' ').match(/https?:\/\/[^\s,;]+/);
+// The link box only remembers the link. Nothing starts until the Download button sends 'go'.
+let linkT = '';
+Max.addHandler('link', (...p) => { linkT = p.filter((x) => String(x) !== 'text').join(' ').trim(); });
+
+function handleGo() {
+  const m = linkT.match(/https?:\/\/[^\s,;]+/);
   if (busy) {            // the Download button doubles as Cancel while a download runs
     cancelled = true;
     status('Cancelling...');
@@ -122,6 +126,7 @@ Max.addHandler('download', (...parts) => {
   const go = () => { if (cancelled) return finishCancel(); updated = true; status('Starting...'); runDownload(ytdlp, m[0]); };
   u.on('error', (e) => { busy = false; child = null; btn('Download', 0); status('Cannot run yt-dlp: ' + e.message); });
   u.on('close', go);
-});
+}
+Max.addHandler('go', handleGo);
 
 status('Paste a link and click Download');
