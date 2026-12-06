@@ -127,6 +127,8 @@ function handleGo() {
   u.on('error', (e) => { busy = false; child = null; btn('Download', 0); status('Cannot run yt-dlp: ' + e.message); });
   u.on('close', go);
 }
-Max.addHandler('go', handleGo);
+Max.addHandler('download', (...p) => { try { linkT = p.filter((x) => String(x) !== 'text').join(' ').trim(); handleGo(); } catch (e) { busy = false; status('Error: ' + e.message); } });
+process.on('uncaughtException', (e) => { busy = false; try { status('Error: ' + e.message); } catch (_) {} });
+process.on('unhandledRejection', (e) => { busy = false; try { status('Error: ' + (e && e.message || e)); } catch (_) {} });
 
-status('Paste a link and click Download');
+status('Ready - paste a link, click Download');
