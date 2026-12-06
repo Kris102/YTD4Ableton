@@ -6,8 +6,7 @@ A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://g
 
 ![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero.png)
 
-- Paste a link into the box and click **Download**. The button shows Cancel while it works, then Success.
-- **Start / end** boxes: grab only a slice of a track (`1:05`, `0:30` or `65`). Leave empty for the whole thing.
+- Paste a link into the box and click **Download**. The button shows Downloading... while it works, then Success.
 - Segmented progress bar (grey idle, blue while downloading, green when done) and a big percentage readout.
 - Saves WAV files to `User Library/Samples/YT Downloads`, so they also show up in Live's browser.
 
@@ -21,7 +20,7 @@ The device passes audio through untouched; it just needs a spot on an **audio tr
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org/) installed:
   - macOS: `brew install yt-dlp ffmpeg`
   - Windows: `winget install yt-dlp ffmpeg` (Windows support is **untested**, please report issues)
-- Without ffmpeg it still downloads, as m4a, but slices and WAV conversion need ffmpeg.
+- Without ffmpeg it still downloads, as m4a, but WAV conversion needs ffmpeg.
 
 ## How to install
 
@@ -50,9 +49,8 @@ That's it. The installer puts the files in the right place and gets the download
 ## Use
 
 1. Put the playhead where you want the clip.
-2. Paste a link into the box and click **Download** (optionally fill **start** / **end** first to grab just a slice).
+2. Paste a link into the box and click **Download**.
 3. The clip lands on the track at the playhead when the bar turns green.
-4. Changed your mind? While it's downloading the button reads **Cancel**; click it to stop.
 
 ## Troubleshooting
 
@@ -62,7 +60,7 @@ That's it. The installer puts the files in the right place and gets the download
 | `yt-dlp not found` | Install it (see above). Homebrew or winget copies work best. |
 | `code null signal SIGKILL` | macOS killed a standalone yt-dlp binary placed next to the device. Delete it and use the Homebrew install instead. |
 | `The page needs to be reloaded` | Your yt-dlp is out of date. `brew upgrade yt-dlp`. YouTube changes often, so update regularly. |
-| Bar or percentage stay at 0 | Update yt-dlp (`brew upgrade yt-dlp`). Slices may jump straight to full because yt-dlp reports progress differently for them. |
+| Bar or percentage stay at 0 | Update yt-dlp (`brew upgrade yt-dlp`). |
 | `Saved, but Live refused to place it` | The device must be on an **audio** track and Live must be 12.2+. The file is still in `YT Downloads`. |
 
 ## Customise

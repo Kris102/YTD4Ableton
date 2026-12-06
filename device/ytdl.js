@@ -30,15 +30,6 @@ function findBin(name) {
 }
 function status(msg) { Max.outlet('set', msg); }
 
-let startT = '', endT = '';
-const TIME_RE = /^(\d+:){0,2}\d+(\.\d+)?$/;
-function clean(parts) { return parts.filter((x) => String(x) !== 'text').join('').trim(); }
-function sectionArgs() {
-  if (!startT && !endT) return [];
-  return ['--download-sections', '*' + (startT || '0') + '-' + (endT || 'inf'), '--force-keyframes-at-cuts'];
-}
-Max.addHandler('tstart', (...p) => { startT = clean(p); });
-Max.addHandler('tend', (...p) => { endT = clean(p); });
 let btnTimer = null;
 let child = null;
 let cancelled = false;
@@ -68,8 +59,7 @@ function btn(label, resetAfter) {
 function runDownload(ytdlp, url) {
   const hasFfmpeg = !!findBin('ffmpeg');
   const fmt = hasFfmpeg ? ['-x', '--audio-format', 'wav'] : ['-f', 'bestaudio[ext=m4a]/bestaudio'];
-  const sec = sectionArgs();
-  const args = [...fmt, ...sec, '--no-playlist', '--newline', '--progress',
+  const args = [...fmt, '--no-playlist', '--newline', '--progress',
     '-o', path.join(outDir, '%(title).120B.%(ext)s'),
     '--print', 'after_move:filepath', url];
   const p = spawn(ytdlp, args, { env, detached: !IS_WIN });
@@ -103,22 +93,15 @@ Max.addHandler('link', (...p) => { linkT = p.filter((x) => String(x) !== 'text')
 
 function handleGo() {
   const m = linkT.match(/https?:\/\/[^\s,;]+/);
-  if (busy) {            // the Download button doubles as Cancel while a download runs
-    cancelled = true;
-    status('Cancelling...');
-    btn('Cancelling...', 0);
-    killChild();
-    return;
-  }
+  if (busy) return status('Already downloading...');
   if (!m) return status('Paste a full https:// link first');
-  if ((startT && !TIME_RE.test(startT)) || (endT && !TIME_RE.test(endT))) return status('Start/end must look like 1:05 or 65');
   const ytdlp = findBin('yt-dlp');
   if (!ytdlp) return status('yt-dlp not found. Run: ' + INSTALL_HINT);
   fs.mkdirSync(outDir, { recursive: true });
   busy = true;
   Max.outlet('progress', 0);
   status('Download started...');
-  btn('Cancel', 0);
+  btn('Downloading...', 0);
   if (updated || !ytdlp.startsWith(__dirname)) return runDownload(ytdlp, m[0]);
   status('Updating yt-dlp...');
   const u = spawn(ytdlp, ['-U'], { env, detached: !IS_WIN });
