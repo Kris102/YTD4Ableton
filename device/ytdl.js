@@ -40,6 +40,14 @@ function sectionArgs() {
 Max.addHandler('start', (...p) => { startT = clean(p); });
 Max.addHandler('end', (...p) => { endT = clean(p); });
 let btnTimer = null;
+let child = null;
+let cancelled = false;
+function finishCancel() {
+  busy = false; cancelled = false; child = null;
+  Max.outlet('progress', 0);
+  btn('Download', 0);
+  status('Cancelled');
+}
 function btn(label, resetAfter) {
   Max.outlet('btn', label);
   if (btnTimer) clearTimeout(btnTimer);
@@ -54,6 +62,7 @@ function runDownload(ytdlp, url) {
     '-o', path.join(outDir, '%(title).120B.%(ext)s'),
     '--print', 'after_move:filepath', url];
   const p = spawn(ytdlp, args, { env });
+  child = p;
   let err = '';
   p.stdout.on('data', (d) => {
     for (const line of d.toString().split('\n')) {
@@ -68,9 +77,10 @@ function runDownload(ytdlp, url) {
     }
   });
   p.stderr.on('data', (d) => { err += d.toString(); });
-  p.on('error', (e) => { busy = false; status('Failed: ' + e.message); });
+  p.on('error', (e) => { busy = false; child = null; btn('Download', 0); status('Failed: ' + e.message); });
   p.on('close', (code, signal) => {
-    busy = false;
+    if (cancelled) return finishCancel();
+    busy = false; child = null;
     if (code === 0 && lastFile) { Max.outlet('progress', 100); btn('Success', 4000); status('Done: ' + path.basename(lastFile).slice(0, 40)); Max.outlet('insert', lastFile); }
     else { Max.outlet('progress', 0); btn('Failed', 4000); status('Error: ' + (err.trim().split('\n').pop() || ('code ' + code + ' signal ' + signal)).slice(0, 80)); }
   });
@@ -78,7 +88,12 @@ function runDownload(ytdlp, url) {
 
 Max.addHandler('download', (...parts) => {
   const m = parts.join(' ').match(/https?:\/\/[^\s,;]+/);
-  if (busy) return status('Busy, wait for current download');
+  if (busy) {            // the Download button doubles as Cancel while a download runs
+    cancelled = true;
+    status('Cancelling...');
+    if (child) child.kill();
+    return;
+  }
   if (!m) return status('Paste a full https:// link first');
   if ((startT && !TIME_RE.test(startT)) || (endT && !TIME_RE.test(endT))) return status('Start/end must look like 1:05 or 65');
   const ytdlp = findBin('yt-dlp');
@@ -87,12 +102,13 @@ Max.addHandler('download', (...parts) => {
   busy = true;
   Max.outlet('progress', 0);
   status('Download started...');
-  btn('Working...', 0);
+  btn('Cancel', 0);
   if (updated || !ytdlp.startsWith(__dirname)) return runDownload(ytdlp, m[0]);
   status('Updating yt-dlp...');
   const u = spawn(ytdlp, ['-U'], { env });
-  const go = () => { updated = true; status('Starting...'); runDownload(ytdlp, m[0]); };
-  u.on('error', (e) => { busy = false; status('Cannot run yt-dlp: ' + e.message); });
+  child = u;
+  const go = () => { if (cancelled) return finishCancel(); updated = true; status('Starting...'); runDownload(ytdlp, m[0]); };
+  u.on('error', (e) => { busy = false; child = null; btn('Download', 0); status('Cannot run yt-dlp: ' + e.message); });
   u.on('close', go);
 });
 

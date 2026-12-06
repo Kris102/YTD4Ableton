@@ -4,7 +4,7 @@ A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://g
 
 ![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero.png)
 
-- Paste a link into the box and click **Download**. The button shows Working... then Success.
+- Paste a link into the box and click **Download**. The button shows Cancel while it works, then Success.
 - **Start / end** boxes: grab only a slice of a track (`1:05`, `0:30` or `65`). Leave empty for the whole thing.
 - Segmented progress bar (grey idle, blue while downloading, green when done) and a big percentage readout.
 - Saves WAV files to `User Library/Samples/YT Downloads`, so they also show up in Live's browser.
@@ -23,11 +23,13 @@ The device passes audio through untouched; it just needs a spot on an **audio tr
 
 ## Install
 
-1. Download this repo (green **Code** button, then **Download ZIP**).
-2. Copy everything inside `device/` into a folder in your Live User Library, for example:
+**macOS, easy way:** download this repo (green **Code** button, then **Download ZIP**), unzip it, and double-click **`install.command`**. The first time, macOS may block it: right-click the file, choose **Open**, then **Open** again. It copies the device into your Ableton User Library and installs yt-dlp and ffmpeg with [Homebrew](https://brew.sh) (install Homebrew first if you don't have it).
+
+**By hand (macOS or Windows):**
+1. Copy everything inside `device/` into a folder in your Live User Library, for example:
    - macOS: `~/Music/Ableton/User Library/Presets/Audio Effects/Max Audio Effect/`
    - Windows: `Documents\Ableton\User Library\Presets\Audio Effects\Max Audio Effect\`
-3. In Live's browser open **Audio Effects, Max Audio Effect**, and drop **YTD4Ableton** on an audio track.
+2. In Live's browser open **Audio Effects, Max Audio Effect**, and drop **YTD4Ableton** on an audio track.
 
 All the files must stay in the same folder as `YTD4Ableton.amxd`.
 
@@ -36,6 +38,7 @@ All the files must stay in the same folder as `YTD4Ableton.amxd`.
 1. Put the playhead where you want the clip.
 2. Paste a link into the box and click **Download** (optionally fill **start** / **end** first to grab just a slice).
 3. The clip lands on the track at the playhead when the bar turns green.
+4. Changed your mind? While it's downloading the button reads **Cancel**; click it to stop.
 
 ## Troubleshooting
 
