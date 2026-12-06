@@ -42,6 +42,17 @@ Max.addHandler('end', (...p) => { endT = clean(p); });
 let btnTimer = null;
 let child = null;
 let cancelled = false;
+function killChild() {
+  const c = child;
+  if (!c) return;
+  try {
+    if (IS_WIN) spawn('taskkill', ['/pid', String(c.pid), '/T', '/F']);
+    else process.kill(-c.pid, 'SIGTERM');          // whole process group: yt-dlp and anything it started (ffmpeg)
+  } catch (_) { try { c.kill('SIGTERM'); } catch (__) {} }
+  setTimeout(() => { try { if (!IS_WIN) process.kill(-c.pid, 'SIGKILL'); } catch (_) {} }, 1500);
+  // if the 'close' event never arrives, still reset the UI
+  setTimeout(() => { if (cancelled && busy && child === c) finishCancel(); }, 3000);
+}
 function finishCancel() {
   busy = false; cancelled = false; child = null;
   Max.outlet('progress', 0);
@@ -61,7 +72,7 @@ function runDownload(ytdlp, url) {
   const args = [...fmt, ...sec, '--no-playlist', '--newline', '--progress',
     '-o', path.join(outDir, '%(title).120B.%(ext)s'),
     '--print', 'after_move:filepath', url];
-  const p = spawn(ytdlp, args, { env });
+  const p = spawn(ytdlp, args, { env, detached: !IS_WIN });
   child = p;
   let err = '';
   p.stdout.on('data', (d) => {
@@ -91,7 +102,8 @@ Max.addHandler('download', (...parts) => {
   if (busy) {            // the Download button doubles as Cancel while a download runs
     cancelled = true;
     status('Cancelling...');
-    if (child) child.kill();
+    btn('Cancelling...', 0);
+    killChild();
     return;
   }
   if (!m) return status('Paste a full https:// link first');
@@ -105,7 +117,7 @@ Max.addHandler('download', (...parts) => {
   btn('Cancel', 0);
   if (updated || !ytdlp.startsWith(__dirname)) return runDownload(ytdlp, m[0]);
   status('Updating yt-dlp...');
-  const u = spawn(ytdlp, ['-U'], { env });
+  const u = spawn(ytdlp, ['-U'], { env, detached: !IS_WIN });
   child = u;
   const go = () => { if (cancelled) return finishCancel(); updated = true; status('Starting...'); runDownload(ytdlp, m[0]); };
   u.on('error', (e) => { busy = false; child = null; btn('Download', 0); status('Cannot run yt-dlp: ' + e.message); });
