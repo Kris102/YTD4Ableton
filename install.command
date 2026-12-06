@@ -1,6 +1,6 @@
 #!/bin/bash
 # YTD4Ableton installer for macOS. Double-click this file (or run it in Terminal).
-# Copies the device into your Ableton User Library and installs yt-dlp + ffmpeg with Homebrew.
+# Copies the device into your Ableton User Library, downloads yt-dlp, and installs ffmpeg with Homebrew if available.
 
 cd "$(dirname "$0")" || exit 1
 SRC="$PWD/device"
@@ -29,17 +29,39 @@ echo "Installed to: $DEST"
 
 # Homebrew lives in a different place on Apple Silicon and Intel Macs.
 for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && eval "$("$b" shellenv)" && break; done
+HAVE_BREW=0; command -v brew >/dev/null 2>&1 && HAVE_BREW=1
 
-if command -v brew >/dev/null 2>&1; then
-  for tool in yt-dlp ffmpeg; do
-    if brew list "$tool" >/dev/null 2>&1; then echo "$tool: already installed"; else
-      echo "Installing $tool (this can take a few minutes)..."; brew install "$tool"
-    fi
-  done
+# --- yt-dlp: download the standalone build next to the device (works on older macOS too,
+# where "brew install yt-dlp" tries to compile deno from source and fails).
+echo
+if [ -x "$DEST/yt-dlp" ] && "$DEST/yt-dlp" --version >/dev/null 2>&1; then
+  echo "yt-dlp: already installed ($("$DEST/yt-dlp" --version))"
 else
-  echo
-  echo "Homebrew isn't installed, so yt-dlp and ffmpeg were not installed."
-  echo "Install Homebrew from https://brew.sh, then run this again."
+  echo "Downloading yt-dlp..."
+  rm -f "$DEST/yt-dlp"
+  if curl -fL --progress-bar -o "$DEST/yt-dlp" "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos" \
+     && chmod +x "$DEST/yt-dlp" && xattr -d com.apple.quarantine "$DEST/yt-dlp" 2>/dev/null; "$DEST/yt-dlp" --version >/dev/null 2>&1; then
+    echo "yt-dlp: ready ($("$DEST/yt-dlp" --version))"
+  else
+    rm -f "$DEST/yt-dlp"
+    echo "The standalone yt-dlp can't run on this Mac. Trying Homebrew instead..."
+    if [ "$HAVE_BREW" = 1 ]; then
+      brew install --force-bottle yt-dlp || echo "Homebrew couldn't install yt-dlp either. See the README troubleshooting section."
+    else
+      echo "Homebrew isn't installed (https://brew.sh). See the README troubleshooting section."
+    fi
+  fi
+fi
+
+# --- ffmpeg: needed for WAV output and start/end slices. Optional: without it you still get m4a downloads.
+echo
+if command -v ffmpeg >/dev/null 2>&1; then
+  echo "ffmpeg: already installed"
+elif [ "$HAVE_BREW" = 1 ]; then
+  echo "Installing ffmpeg (this can take a few minutes)..."
+  brew install --force-bottle ffmpeg || echo "Couldn't install ffmpeg here. Downloads still work as m4a; WAV and start/end slices need ffmpeg."
+else
+  echo "ffmpeg not installed (needs Homebrew: https://brew.sh). Downloads still work as m4a; WAV and start/end slices need ffmpeg."
 fi
 
 echo

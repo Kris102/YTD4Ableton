@@ -23,7 +23,7 @@ The device passes audio through untouched; it just needs a spot on an **audio tr
 
 ## Install
 
-**macOS, easy way:** download this repo (green **Code** button, then **Download ZIP**), unzip it, and double-click **`install.command`**. The first time, macOS may block it: right-click the file, choose **Open**, then **Open** again. It copies the device into your Ableton User Library and installs yt-dlp and ffmpeg with [Homebrew](https://brew.sh) (install Homebrew first if you don't have it).
+**macOS, easy way:** download this repo (green **Code** button, then **Download ZIP**), unzip it, and double-click **`install.command`**. The first time, macOS may block it: right-click the file, choose **Open**, then **Open** again. It copies the device into your Ableton User Library, downloads yt-dlp next to it, and installs ffmpeg with [Homebrew](https://brew.sh) if you have it (ffmpeg is optional: without it downloads are m4a and the start/end slice is unavailable).
 
 **By hand (macOS or Windows):**
 1. Copy everything inside `device/` into a folder in your Live User Library, for example:
@@ -44,6 +44,7 @@ All the files must stay in the same folder as `YTD4Ableton.amxd`.
 
 | Message | Fix |
 | --- | --- |
+| `brew install yt-dlp` fails with a `deno` / Xcode error (older macOS, e.g. 12) | Don't use Homebrew for yt-dlp. Run `install.command`, which downloads the standalone yt-dlp straight into the device folder. |
 | `yt-dlp not found` | Install it (see above). Homebrew or winget copies work best. |
 | `code null signal SIGKILL` | macOS killed a standalone yt-dlp binary placed next to the device. Delete it and use the Homebrew install instead. |
 | `The page needs to be reloaded` | Your yt-dlp is out of date. `brew upgrade yt-dlp`. YouTube changes often, so update regularly. |
