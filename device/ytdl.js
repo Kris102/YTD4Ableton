@@ -37,8 +37,8 @@ function sectionArgs() {
   if (!startT && !endT) return [];
   return ['--download-sections', '*' + (startT || '0') + '-' + (endT || 'inf'), '--force-keyframes-at-cuts'];
 }
-Max.addHandler('start', (...p) => { startT = clean(p); });
-Max.addHandler('end', (...p) => { endT = clean(p); });
+Max.addHandler('tstart', (...p) => { startT = clean(p); });
+Max.addHandler('tend', (...p) => { endT = clean(p); });
 let btnTimer = null;
 let child = null;
 let cancelled = false;
