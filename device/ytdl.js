@@ -1,4 +1,4 @@
-// ytdl.js - Node for Max script for the "Youtube Downloader for Ableton" Max for Live device.
+// ytdl.js - Node for Max script for the "YTD4Ableton" Max for Live device.
 const Max = require('max-api');
 const { spawn } = require('child_process');
 const fs = require('fs');

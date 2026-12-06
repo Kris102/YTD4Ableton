@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unpack / pack a Max for Live .amxd so the patcher can be read and edited as JSON.
 
-  python3 tools/amxd.py unpack "device/Youtube Downloader for Ableton.amxd" patcher.json
-  python3 tools/amxd.py pack patcher.json "device/Youtube Downloader for Ableton.amxd"
+  python3 tools/amxd.py unpack "device/YTD4Ableton.amxd" patcher.json
+  python3 tools/amxd.py pack patcher.json "device/YTD4Ableton.amxd"
 
 Format: 'ampf' header, device type ('aaaa' = audio effect), 'meta' block, then 'ptch' + length + patcher JSON.
 """

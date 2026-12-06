@@ -1,4 +1,4 @@
-# Youtube Downloader for Ableton
+# YTD4Ableton
 
 A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and drops it straight onto your Ableton Live arrangement, at the playhead. Paste a link, hit a button, get a clip.
 
@@ -27,9 +27,9 @@ The device passes audio through untouched; it just needs a spot on an **audio tr
 2. Copy everything inside `device/` into a folder in your Live User Library, for example:
    - macOS: `~/Music/Ableton/User Library/Presets/Audio Effects/Max Audio Effect/`
    - Windows: `Documents\Ableton\User Library\Presets\Audio Effects\Max Audio Effect\`
-3. In Live's browser open **Audio Effects, Max Audio Effect**, and drop **Youtube Downloader for Ableton** on an audio track.
+3. In Live's browser open **Audio Effects, Max Audio Effect**, and drop **YTD4Ableton** on an audio track.
 
-All the files must stay in the same folder as `Youtube Downloader for Ableton.amxd`.
+All the files must stay in the same folder as `YTD4Ableton.amxd`.
 
 ## Use
 
