@@ -2,9 +2,7 @@
 
 A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and drops it straight onto your Ableton Live arrangement, at the playhead. Paste a link, hit a button, get a clip.
 
-![Layout preview: downloading (blue) and finished (green)](docs/preview.png)
-
-*Layout preview (an illustration of the device UI, not a screenshot of a download).*
+![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero.png)
 
 - Paste a link into the box and click **Download**. The button shows Working... then Success.
 - **Start / end** boxes: grab only a slice of a track (`1:05`, `0:30` or `65`). Leave empty for the whole thing.
@@ -12,6 +10,8 @@ A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://g
 - Saves WAV files to `User Library/Samples/YT Downloads`, so they also show up in Live's browser.
 
 The device passes audio through untouched; it just needs a spot on an **audio track**.
+
+![The device up close](docs/device.png)
 
 ## Requirements
 
