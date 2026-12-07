@@ -2,7 +2,7 @@
 
 A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and drops it straight onto your Ableton Live arrangement, at the playhead. Paste a link, hit a button, get a clip.
 
-**[⬇ Download (ZIP)](https://github.com/Kris102/YTD4Ableton/archive/refs/heads/main.zip)  ·  [How to install](#how-to-install)  ·  [How to use](#use)  ·  [Something broke?](#troubleshooting)**
+**[⬇ Download (ZIP)](https://github.com/Kris102/YTD4Ableton/archive/refs/heads/main.zip)  ·  [How to install](#how-to-install)  ·  [How to use](#use)  ·  [Something broke?](#troubleshooting)  ·  [Contact me](#need-help)**
 
 ![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero.png)
 
@@ -82,6 +82,10 @@ Jump to [How to use](#use).
 | `The page needs to be reloaded` | Your yt-dlp is out of date. `brew upgrade yt-dlp`. YouTube changes often, so update regularly. |
 | Bar or percentage stay at 0 | Update yt-dlp (`brew upgrade yt-dlp`). |
 | `Saved, but Live refused to place it` | The device must be on an **audio** track and Live must be 12.2+. The file is still in `YT Downloads`. |
+
+## Need help?
+
+Stuck on the install, or something not working? Message me on Instagram: **[@kri5hang](https://instagram.com/kri5hang)**. Send a screenshot of the grey status line under the progress bar and I'll point you in the right direction. You can also [open an issue](https://github.com/Kris102/YTD4Ableton/issues).
 
 ## Customise
 
