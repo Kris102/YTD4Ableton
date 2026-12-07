@@ -2,15 +2,23 @@
 # YTD4Ableton installer for macOS. Double-click this file (or run it in Terminal).
 # Copies the device into your Ableton User Library, downloads yt-dlp, and installs ffmpeg with Homebrew if available.
 
-cd "$(dirname "$0")" || exit 1
-SRC="$PWD/device"
+HERE="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
 LIB="$HOME/Music/Ableton/User Library"
 
 echo "== YTD4Ableton installer =="
 
-if [ ! -d "$SRC" ]; then
-  echo "Can't find the 'device' folder next to this script. Unzip the whole download first."
-  read -n 1 -s -r -p "Press any key to close."; exit 1
+if [ -d "$HERE/device" ]; then
+  SRC="$HERE/device"
+else
+  # Run straight from the one-line command (no download needed first): fetch the files ourselves.
+  echo "Downloading YTD4Ableton..."
+  TMP="$(mktemp -d)"
+  if ! curl -fsSL "https://github.com/Kris102/YTD4Ableton/archive/refs/heads/main.zip" -o "$TMP/y.zip" || ! unzip -q "$TMP/y.zip" -d "$TMP"; then
+    echo "Couldn't download the files. Check your internet connection and try again."
+    read -n 1 -s -r -p "Press any key to close."; exit 1
+  fi
+  SRC="$TMP/YTD4Ableton-main/device"
+  [ -d "$SRC" ] || { echo "Download looked wrong (no device folder)."; read -n 1 -s -r -p "Press any key to close."; exit 1; }
 fi
 
 if [ ! -d "$LIB" ]; then
@@ -53,15 +61,15 @@ else
   fi
 fi
 
-# --- ffmpeg: needed for WAV output and start/end slices. Optional: without it you still get m4a downloads.
+# --- ffmpeg: needed for WAV output. Optional: without it you still get m4a downloads.
 echo
 if command -v ffmpeg >/dev/null 2>&1; then
   echo "ffmpeg: already installed"
 elif [ "$HAVE_BREW" = 1 ]; then
   echo "Installing ffmpeg (this can take a few minutes)..."
-  brew install --force-bottle ffmpeg || echo "Couldn't install ffmpeg here. Downloads still work as m4a; WAV and start/end slices need ffmpeg."
+  brew install --force-bottle ffmpeg || echo "Couldn't install ffmpeg here. Downloads still work as m4a; WAV output needs ffmpeg."
 else
-  echo "ffmpeg not installed (needs Homebrew: https://brew.sh). Downloads still work as m4a; WAV and start/end slices need ffmpeg."
+  echo "ffmpeg not installed (needs Homebrew: https://brew.sh). Downloads still work as m4a; WAV output needs ffmpeg."
 fi
 
 echo

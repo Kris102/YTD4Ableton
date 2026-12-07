@@ -22,7 +22,21 @@ The device passes audio through untouched; it just needs a spot on an **audio tr
 
 Follow the steps in order. No coding needed.
 
-### Mac (about 2 minutes)
+### Fastest way (Mac): one copy-paste
+
+1. Open **Terminal** (press **Cmd + Space**, type `Terminal`, press **Enter**).
+2. Paste this whole line and press **Enter**:
+
+```
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/Kris102/YTD4Ableton/main/install.command)"
+```
+
+3. Wait until it says **Done**. It downloads everything and puts it in the right place for you.
+4. Restart Ableton. Open **Audio Effects**, then **Max Audio Effect**, and drag **YTD4Ableton** onto an **audio track**.
+
+Prefer to do it by hand, or something went wrong? Use the step-by-step version below.
+
+### Mac, step by step (about 2 minutes)
 
 **Step 1: Check you have the right Ableton.**
 You need Ableton Live **12.2 or newer** with **Max for Live** (Suite, or Standard with the Max for Live add-on).
