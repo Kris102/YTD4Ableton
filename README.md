@@ -2,7 +2,11 @@
 
 A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and drops it straight onto your Ableton Live arrangement, at the playhead. Paste a link, hit a button, get a clip.
 
+<div align="center">
+
 **[⬇ Download (ZIP)](https://github.com/Kris102/YTD4Ableton/archive/refs/heads/main.zip)  ·  [How to install](#how-to-install)  ·  [How to use](#use)  ·  [Something broke?](#troubleshooting)  ·  [Contact me](#need-help)**
+
+</div>
 
 ![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero.png)
 
