@@ -8,7 +8,7 @@ A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://g
 
 </div>
 
-![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero.png)
+![YTD4Ableton in Ableton Live: a downloaded track placed on the timeline](docs/hero-2.png)
 
 - Paste a link into the box and click **Download**. The button shows Downloading... while it works, then Success.
 - Segmented progress bar (grey idle, blue while downloading, green when done) and a big percentage readout.
@@ -16,7 +16,7 @@ A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://g
 
 The device passes audio through untouched; it just needs a spot on an **audio track**.
 
-![The device up close](docs/device.png)
+![The device up close](docs/device-2.png)
 
 ## How to install
 
