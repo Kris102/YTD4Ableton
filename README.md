@@ -1,6 +1,8 @@
 # YTD4Ableton
 
-A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and drops it straight onto your Ableton Live arrangement, at the playhead. Paste a link, hit a button, get a clip.
+A free Max for Live audio effect that pulls audio from a link with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and drops it straight onto your Ableton Live arrangement, at the playhead. Paste a link, hit a button, get a clip.
+
+**Works on:** macOS with Ableton Live 12.2 or newer and Max for Live (tested). Windows should work but is untested.
 
 <div align="center">
 
@@ -12,7 +14,7 @@ A Max for Live audio effect that pulls audio from a link with [yt-dlp](https://g
 
 - Paste a link into the box and click **Download**. The button shows Downloading... while it works, then Success.
 - Segmented progress bar (grey idle, blue while downloading, green when done) and a big percentage readout.
-- Saves WAV files to `User Library/Samples/YT Downloads`, so they also show up in Live's browser.
+- Saves WAV files to `User Library/Samples/YT Downloads`, so they also show up in Live's browser. (WAV needs ffmpeg, which the installer sets up if you have Homebrew. Without it you get m4a files instead.)
 
 The device passes audio through untouched; it just needs a spot on an **audio track**.
 
@@ -74,7 +76,7 @@ Jump to [How to use](#use).
 
 **Step 2:** Download the ZIP and unzip it.
 
-**Step 3:** Install [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org/). On Windows, open PowerShell and run `winget install yt-dlp ffmpeg`. Windows support is **untested**, please report issues.
+**Step 3:** Install [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org/). On Windows, open PowerShell and run these two commands, one after the other: `winget install yt-dlp.yt-dlp` and `winget install Gyan.FFmpeg`. Windows support is **untested**, please report issues.
 
 **Step 4:** Copy everything inside the `device` folder into your Live User Library:
 - Mac: `~/Music/Ableton/User Library/Presets/Audio Effects/Max Audio Effect/`
@@ -90,15 +92,22 @@ Jump to [How to use](#use).
 2. Paste a link into the box and click **Download**.
 3. The clip lands on the track at the playhead when the bar turns green.
 
+## Updating and removing
+
+- **Update:** run the one-line installer again, then delete the device from your track and drag it in again.
+- **Remove:** delete the YTD4Ableton files from `Presets/Audio Effects/Max Audio Effect/` in your User Library. Downloaded audio stays in `Samples/YT Downloads` until you delete it.
+
 ## Troubleshooting
 
 | Message | Fix |
 | --- | --- |
 | `brew install yt-dlp` fails with a `deno` / Xcode error (older macOS, e.g. 12) | Don't use Homebrew for yt-dlp. Run `install.command`, which downloads the standalone yt-dlp straight into the device folder. |
-| `yt-dlp not found` | Install it (see above). Homebrew or winget copies work best. |
+| `yt-dlp not found` | Run the one-line installer again (Mac), or install yt-dlp yourself (Windows: `winget install yt-dlp.yt-dlp`). |
 | `code null signal SIGKILL` | macOS killed a standalone yt-dlp binary placed next to the device. Delete it and use the Homebrew install instead. |
-| `The page needs to be reloaded` | Your yt-dlp is out of date. `brew upgrade yt-dlp`. YouTube changes often, so update regularly. |
-| Bar or percentage stay at 0 | Update yt-dlp (`brew upgrade yt-dlp`). |
+| `The page needs to be reloaded` | Your yt-dlp is out of date. If it came from Homebrew run `brew upgrade yt-dlp`; otherwise run the one-line installer again. YouTube changes often, so update regularly. |
+| Bar or percentage stay at 0 | Update yt-dlp (see the row above). |
+| Nothing happens when you click Download | After updating the files, delete the device from the track and drag it in again, because Live keeps the old copy loaded. Also check the link starts with `https://`. |
+| `Paste a full https:// link first` | The box needs the whole link, starting with `https://`. |
 | `Saved, but Live refused to place it` | The device must be on an **audio** track and Live must be 12.2+. The file is still in `YT Downloads`. |
 
 ## Need help?
